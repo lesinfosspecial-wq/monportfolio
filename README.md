@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — Emmanuel Turanus SANTOS
 
-## Getting Started
+Site portfolio Next.js prêt à déployer sur Vercel.
 
-First, run the development server:
+## Lancer en local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ouvrir [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Déployer sur Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Créer un compte sur [vercel.com](https://vercel.com).
+2. Pousser ce dossier sur GitHub (ou importer le projet directement).
+3. Dans Vercel : **Add New Project** → importer le dépôt.
+4. Framework détecté : **Next.js**. Laisser les réglages par défaut.
+5. Cliquer sur **Deploy**.
 
-## Learn More
+## CV
 
-To learn more about Next.js, take a look at the following resources:
+Le bouton **Télécharger le CV** génère un PDF à partir du contenu du portfolio.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Modifie uniquement `src/lib/content.ts` : le CV français et anglais se mettent à jour tout seuls. Aucun PDF à remplacer à la main.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Contenu
 
-## Deploy on Vercel
+Le texte du site est centralisé dans `src/lib/content.ts` (français et anglais).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Ajouter les liens des projets
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Ouvre `src/lib/content.ts` et cherche le bloc `projectLinks`.
+
+Colle l’URL complète entre les guillemets :
+
+```ts
+export const projectLinks = {
+  mirheTv: "https://ton-lien.com",
+  agriConnect: "https://autre-lien.com",
+};
+```
+
+Laisse `""` si le lien n’existe pas encore : le bouton **Voir le projet** n’apparaîtra que pour les projets qui ont une URL `https://...`.

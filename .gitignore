@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Ancien CV PDF : le téléchargement est généré depuis le portfolio.
+# Ce fichier contient des infos personnelles à ne pas publier.
+public/CV_Emmanuel_Turanus_SANTOS.pdf
